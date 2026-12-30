@@ -60,6 +60,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -83,8 +84,8 @@ app.include_router(intelligence.router, prefix=prefix)
 app.include_router(samples_and_copilot.router, prefix=prefix)
 
 
-@app.get("/health", tags=["System"])
-@app.get(f"{prefix}/health", tags=["System"])
+@app.api_route("/health", methods=["GET", "HEAD"], tags=["System"])
+@app.api_route(f"{prefix}/health", methods=["GET", "HEAD"], tags=["System"])
 def health_check():
     return {
         "status": "ok",
@@ -93,6 +94,12 @@ def health_check():
         "llm_configured": settings.is_llm_configured(),
         "active_llm_provider": settings.get_active_llm_provider(),
     }
+
+
+@app.api_route("/ping", methods=["GET", "HEAD"], tags=["System"])
+def uptime_ping():
+    """Lightweight keep-alive endpoint for UptimeRobot / cron-job.org / GitHub Actions."""
+    return {"status": "alive"}
 
 
 @app.get(f"{prefix}/system/status", tags=["System"])
