@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-canvas: #060e1c;
+  --surface-card: rgba(11, 22, 40, 0.80);
+  --surface-soft: rgba(15, 29, 52, 0.62);
+  --border-subtle: rgba(148, 163, 184, 0.20);
+  --border-accent: rgba(99, 102, 241, 0.55);
+  --text-main: #ffffff;
+  --text-body: #e2e8f0;
+  --text-muted: #94a3b8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--text-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Uploaded scientific hex-network image with refined obsidian-blue overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url("/assets/app-bg-scientific.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+    filter: brightness(0.46) saturate(0.95);
+    animation: bgDrift 32s ease-in-out infinite alternate;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 12% 10%, rgba(99, 102, 241, 0.16), transparent 48%),
+      radial-gradient(ellipse at 88% 82%, rgba(14, 165, 233, 0.14), transparent 50%),
+      linear-gradient(180deg, rgba(6, 14, 28, 0.68) 0%, rgba(8, 17, 33, 0.78) 100%);
+  }
+
+  input,
+  textarea,
+  select {
+    background-color: rgba(7, 15, 29, 0.85);
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.28);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: #6366f1;
+    background-color: rgba(9, 19, 36, 0.96);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+  }
+
+  option {
+    background-color: #0b1628;
+    color: #f8fafc;
+  }
+}
+
+/* Crisp dark obsidian-slate glass surfaces (replaces harsh cyan tint) */
+.bg-white,
+.bg-white\/95,
+.bg-white\/90,
+.bg-white\/80,
+.bg-white\/70 {
+  background-color: rgba(11, 22, 40, 0.80) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.bg-\[\#F8FAFC\],
+.bg-slate-50,
+.bg-slate-50\/90,
+.bg-slate-50\/80,
+.bg-slate-50\/70,
+.bg-slate-50\/60 {
+  background-color: rgba(15, 29, 52, 0.56) !important;
+}
+
+.bg-slate-100,
+.bg-slate-100\/80 {
+  background-color: rgba(30, 41, 59, 0.72) !important;
+}
+
+.bg-blue-50,
+.bg-blue-50\/80,
+.bg-blue-50\/70,
+.bg-blue-50\/60,
+.bg-blue-50\/40,
+.bg-blue-50\/30,
+.bg-blue-50\/25 {
+  background-color: rgba(79, 70, 229, 0.14) !important;
+}
+
+.bg-emerald-50,
+.bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.13) !important;
+}
+
+.bg-amber-50,
+.bg-amber-50\/80,
+.bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.13) !important;
+}
+
+.bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+
+.bg-navy-50 {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+}
+
+/* High-contrast refined typography */
+.text-navy-900,
+.text-navy-800,
+.text-slate-900,
+.text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.text-slate-700,
+.text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.text-slate-500,
+.text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.text-academic-600,
+.text-blue-700 {
+  color: #818cf8 !important;
+}
+
+.text-emerald-700,
+.text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+.text-amber-900,
+.text-amber-800,
+.text-amber-700 {
+  color: #fcd34d !important;
+}
+
+.text-rose-700,
+.text-rose-600 {
+  color: #fda4af !important;
+}
+
+/* Clean neutral slate borders */
+.border-slate-100,
+.border-slate-200,
+.border-slate-200\/90,
+.border-slate-200\/85,
+.border-slate-200\/80,
+.border-slate-200\/70,
+.border-slate-300 {
+  border-color: rgba(148, 163, 184, 0.20) !important;
+}
+
+.border-blue-200,
+.border-blue-200\/80 {
+  border-color: rgba(99, 102, 241, 0.42) !important;
+}
+
+.border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.40) !important;
+}
+
+.border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.42) !important;
+}
+
+.border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.42) !important;
+}
+
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+.hover\:bg-slate-50:hover,
+.hover\:bg-slate-50\/60:hover,
+.hover\:bg-slate-100:hover,
+.hover\:bg-slate-200:hover {
+  background-color: rgba(99, 102, 241, 0.14) !important;
+}
+
+/* Sleek glass top horizontal navigation bar */
+.glass-nav {
+  background: rgba(8, 16, 30, 0.84) !important;
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.20) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.38);
+}
+
+/* Elevated slate-glass cards with subtle indigo-sky hover aura */
+.rp-glow-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(14, 26, 46, 0.84), rgba(9, 18, 34, 0.82));
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    box-shadow 0.26s ease;
+}
+
+.rp-glow-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.50);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.48),
+    0 0 22px rgba(99, 102, 241, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Smooth sheen-sweep buttons */
+.rp-glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.rp-glow-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.rp-glow-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.rp-glow-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(79, 70, 229, 0.42);
+}
+
+.academic-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(95deg, #ffffff 0%, #a5b4fc 48%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060e1c;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.55), rgba(14, 165, 233, 0.55));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.85);
+}
+
+@keyframes bgDrift {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.06) translate(-8px, -4px); }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.35); }
+  50% { box-shadow: 0 0 22px rgba(14, 165, 233, 0.55); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(15, 29, 52, 0.65) 25%, rgba(99, 102, 241, 0.14) 50%, rgba(15, 29, 52, 0.65) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+.recharts-default-tooltip {
+  background-color: rgba(11, 22, 40, 0.96) !important;
+  border: 1px solid rgba(99, 102, 241, 0.45) !important;
+  border-radius: 12px !important;
+  color: #f8fafc !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+.recharts-tooltip-label {
+  color: #a5b4fc !important;
+  font-weight: 700 !important;
+}
+.recharts-cartesian-axis-tick-value {
+  fill: #cbd5e1 !important;
+}
+.recharts-legend-item-text {
+  color: #e2e8f0 !important;
+}
